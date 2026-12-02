@@ -11,7 +11,7 @@ public final class CombatTrainerClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            long windowHandle = client.getWindow().getWindow();
+long windowHandle = GLFW.glfwGetCurrentContext();
             boolean rightShiftDown =
                     GLFW.glfwGetKey(windowHandle, GLFW.GLFW_KEY_RIGHT_SHIFT) == GLFW.GLFW_PRESS;
 
