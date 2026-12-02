@@ -9,6 +9,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # the upload lost the folders, this puts every file back where gradle wants it
+      - name: put the files in their folders
+        run: |
+          mkdir -p src/client/java/dev/unstable/combattrainer src/main/resources/assets/combattrainer/lang
+          for f in CombatTrainerClient TrainerScreen TrainerConfig EventLogger ScenarioRunner; do
+            if [ -f "$f.java" ]; then mv "$f.java" src/client/java/dev/unstable/combattrainer/; fi
+          done
+          if [ -f fabric.mod.json ]; then mv fabric.mod.json src/main/resources/; fi
+          if [ -f en_us.json ]; then mv en_us.json src/main/resources/assets/combattrainer/lang/; fi
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
